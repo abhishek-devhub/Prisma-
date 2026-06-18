@@ -3,6 +3,8 @@ import prisma from "../lib/db"
 import { revalidatePath } from "next/cache"
 
 export default async function createPost(formData: FormData){
+    // we also have error codes in the prisma we can catch error codes in try catch block
+    // and we can also use throw Error
     const posts = await prisma.post.create({
         data :{
             title: formData.get('title') as string,
