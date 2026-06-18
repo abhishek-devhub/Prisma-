@@ -12,11 +12,20 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+model User {
+  id             String    @id @default(cuid())
+  email          String @unique
+  hashedPassword String
+  posts          Post[]
+}
+
 model Post {
   id        String   @id @default(cuid())
-  slug      String  @unique
+  slug      String   @unique
   title     String
   content   String
+  author    User     @relation(fields: [authorId], references: [id])
+  authorId  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   published Boolean  @default(false)
@@ -27,4 +36,6 @@ model Post {
   // @@map("created_at") this map function is used to rename the column in the database if we want to
   // the default value will be current date and time
   // @@map("created_at")
+
+  // There are One to one , One to Many , Many to Many relationship
 }

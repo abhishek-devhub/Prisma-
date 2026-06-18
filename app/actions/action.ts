@@ -10,6 +10,11 @@ export default async function createPost(formData: FormData){
             .replace(/\s+/g, '-')
             .toLowerCase(),
             content: formData.get('content') as string,
+            author:{
+                connect:{
+                    email:'abhishek@gmail.com'
+                }
+            }
         }
     })
     revalidatePath('/Posts')

@@ -3,26 +3,34 @@ import prisma from "../lib/db"
 import Link from 'next/link'
 
 export default async function Posts() {
-    const posts = await prisma.post.findMany({
-        where: {
-            title: {
-                endsWith: 'Post'
-            },
-            // published : true 
+    // const posts = await prisma.post.findMany({
+    //     where: {
+    //         title: {
+    //             endsWith: 'Post'
+    //         },
+    //         // published : true 
+    //     },
+    //     select: {
+    //         id: true,
+    //         title: true,
+    //         slug: true
+    //     },
+    //     // take:1, No of results want to fetch
+    //     // skip:1  No of results want to skip
+    // })
+    const user = await prisma.user.findUnique({
+        where:{
+            email:'abhishek@gmail.com'
         },
-        select: {
-            id: true,
-            title: true,
-            slug: true
-        },
-        // take:1, No of results want to fetch
-        // skip:1  No of results want to skip
+        include:{
+            posts:true
+        }
     })
     return (
         <div className="">
-            <h1 className="text-center text-3xl font-bold text-blue-700 m-50">All Posts ({posts.length})</h1>
+            <h1 className="text-center text-3xl font-bold text-blue-700 m-50">All Posts ({user?.posts.length})</h1>
             <ul>
-                {posts.map((post: any) => (
+                {user?.posts.map((post: any) => (
                     <li key={post.id}>
                         <Link href={`/Posts/${post.slug}`}><h1>{post.title}</h1></Link>
                     </li>
